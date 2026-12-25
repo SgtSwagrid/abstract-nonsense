@@ -1,9 +1,9 @@
-import sbt._
-import sbt.Keys._
-import sbtide.Keys._
+import sbt.*
+import sbt.Keys.*
+import sbtide.Keys.*
 
 /** Configuration for IntelliJ via SBT. */
-object IdeSettings extends AutoPlugin {
+object IdeSettings extends AutoPlugin:
 
   override def trigger = allRequirements
 
@@ -18,9 +18,8 @@ object IdeSettings extends AutoPlugin {
     ideExcludedDirectories := {
 
       // Excluded in any subdirectory:
-      val recursive = Seq("target", ".js", ".jvm").flatMap(name =>
-        (baseDirectory.value ** name).get,
-      )
+      val recursive = Seq("target", ".js", ".jvm").flatMap: name =>
+        (baseDirectory.value ** name).get()
 
       // Excluded at the root level only:
       val rootOnly = Seq(
@@ -28,13 +27,11 @@ object IdeSettings extends AutoPlugin {
         file(".metals"),
         file(".bsp"),
         file(".bloop"),
-        file(".jvmopts"),
         file("project/project"),
 
         // IDEs
         file(".idea"),
         file(".vscode"),
-        file(".devcontainer"),
         file(".editorconfig"),
         file(".scalafmt.conf"),
 
@@ -45,11 +42,9 @@ object IdeSettings extends AutoPlugin {
         file("LICENSE.md"),
 
         // Agents
-        file("CLAUDE.md"),
+        file("AGENTS.md"),
         file(".claude"),
-        file(".mcp.json"),
-        file(".playwright.mcp"),
-        file(".scala-steward.conf"),
+        file(".playwright-mcp"),
       )
 
       recursive ++ rootOnly
@@ -71,4 +66,3 @@ object IdeSettings extends AutoPlugin {
       ideExcludedDirectories,
     ),
   )
-}
