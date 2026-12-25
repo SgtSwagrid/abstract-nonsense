@@ -9,22 +9,18 @@ META-INF/
 *.log
 hs_err_pid*
 
+# Local data written by a running server (e.g. an embedded database)
+data/
+
+# Packaged server (sbt assemble)
+/app.jar
+
 # Build tools
+node_modules/
 .bsp/
 .bloop/
 .metals/
 metals.sbt
-
-# IntelliJ (share code style, dictionaries, templates, and plugins)
-.idea/*
-!.idea/codeStyles/
-!.idea/dictionaries/
-!.idea/fileTemplates/
-!.idea/inspectionProfiles/
-!.idea/runConfigurations/
-!.idea/externalDependencies.xml
-!.idea/file.template.settings.xml
-!.idea/vcs.xml
 
 # VSCode (share workspace settings and extensions)
 .vscode/*

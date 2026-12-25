@@ -1,0 +1,10 @@
+# Ignore everything IntelliJ keeps in this directory,
+# except for what is shared: code style, inspections, run configurations,
+# and required plugins.
+/*
+!/.gitignore
+!/codeStyles/
+!/inspectionProfiles/
+!/runConfigurations/
+!/externalDependencies.xml
+!/vcs.xml
